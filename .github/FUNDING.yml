@@ -1,0 +1,1547 @@
+# These are supported funding model platforms
+
+github: # Replace with up to 4 GitHub Sponsors-enabled usernames e.g., [user1, user2]
+patreon: # Replace with a single Patreon username
+open_collective: # Replace with a single Open Collective username
+ko_fi: # Replace with a single Ko-fi username
+tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
+community_bridge: # Replace with a single Community Bridge project-name e.g., cloud-foundry
+liberapay: # Replace with a single Liberapay username
+issuehunt: # Replace with a single IssueHunt username
+lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cloud-foundry
+polar: # Replace with a single Polar username
+buy_me_a_coffee: # Replace with a single Buy Me a Coffee username
+thanks_dev: # Replace with a single thanks.dev username
+custom: # Replace with up to 4 custom sponsorship URLs e.g., ['link1', 'link2']
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trend Creator</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Auth Screens */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            background: #111;
+        }
+        
+        .auth-form {
+            width: 100%;
+            max-width: 350px;
+        }
+        
+        .auth-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .auth-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .auth-button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+        }
+        
+        .auth-switch span {
+            color: #ff0050;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Main App */
+        .app {
+            max-width: 414px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            display: none;
+        }
+        
+        /* Header */
+        .header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            max-width: 414px;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .search-icon, .upload-icon {
+            font-size: 20px;
+        }
+        
+        /* Video Feed */
+        .video-feed {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-top: 60px;
+            padding-bottom: 70px;
+        }
+        
+        .video-container {
+            position: relative;
+            height: 100vh;
+            margin-bottom: 5px;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #111;
+        }
+        
+        /* Video Info */
+        .video-info {
+            position: absolute;
+            bottom: 80px;
+            left: 10px;
+            max-width: 70%;
+        }
+        
+        .username {
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        
+        .caption {
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        
+        .music {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+        
+        .music-icon {
+            margin-right: 5px;
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Video Actions */
+        .video-actions {
+            position: absolute;
+            right: 10px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .action-icon {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: #333;
+            overflow: hidden;
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 414px;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background: #111;
+            z-index: 100;
+        }
+        
+        .nav-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .nav-label {
+            font-size: 10px;
+            margin-top: 3px;
+        }
+        
+        .active {
+            color: #ff0050;
+        }
+        
+        /* Upload Button */
+        .upload-button {
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            width: 40px;
+            height: 25px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -5px;
+        }
+        
+        /* Loading Indicator */
+        .loading {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+        }
+        
+        /* Comment Section */
+        .comment-section {
+            position: fixed;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            max-width: 414px;
+            margin: 0 auto;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            padding: 15px;
+            z-index: 101;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .comment-section.visible {
+            transform: translateY(0);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .comment-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .comments-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .comment-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .comment-user-pic {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background: #333;
+            overflow: hidden;
+        }
+        
+        .comment-user-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .comment-content {
+            flex: 1;
+        }
+        
+        .comment-username {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .comment-text {
+            font-size: 13px;
+        }
+        
+        .comment-input-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            background: #222;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .comment-send {
+            background: none;
+            border: none;
+            color: #ff0050;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        
+        /* Profile Page */
+        .profile-page {
+            padding: 70px 15px 70px;
+            display: none;
+        }
+        
+        .profile-header {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .profile-pic-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+            background: #333;
+            overflow: hidden;
+        }
+        
+        .profile-pic-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-stats {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .profile-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .profile-stat-number {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .profile-stat-label {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .profile-info {
+            margin-bottom: 20px;
+        }
+        
+        .profile-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-bio {
+            font-size: 14px;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+        
+        .profile-edit {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid #333;
+            margin-bottom: 15px;
+        }
+        
+        .profile-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .profile-tab.active {
+            color: white;
+            border-bottom: 2px solid #ff0050;
+        }
+        
+        .profile-videos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        
+        .profile-video-thumbnail {
+            aspect-ratio: 9/16;
+            background: #222;
+            position: relative;
+        }
+        
+        .profile-video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-video-stats {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        /* Settings Page */
+        .settings-page {
+            padding: 70px 15px 70px;
+            display: none;
+        }
+        
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            align-items: center;
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-item-title {
+            font-size: 16px;
+        }
+        
+        .settings-item-value {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .settings-item-icon {
+            color: #888;
+        }
+        
+        /* Live Button */
+        .live-button {
+            position: fixed;
+            right: 15px;
+            bottom: 80px;
+            background: #ff0050;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(255, 0, 80, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Owner Badge */
+        .owner-badge {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 102;
+        }
+        
+        /* Upload Modal */
+        .upload-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 103;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+        
+        .upload-content {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .upload-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .upload-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px dashed #555;
+            text-align: center;
+        }
+        
+        .upload-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+        }
+        
+        /* Follow Button */
+        .follow-button {
+            background: linear-gradient(to right, #ff0050, #ff4500);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .following {
+            background: #333;
+            border: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Screens -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-form" id="loginForm">
+            <h1 class="auth-title">Trend Creator</h1>
+            <input type="text" class="auth-input" placeholder="Username or email" id="loginUsername">
+            <input type="password" class="auth-input" placeholder="Password" id="loginPassword">
+            <button class="auth-button" id="loginButton">Log In</button>
+            <p class="auth-switch">Don't have an account? <span id="showSignup">Sign up</span></p>
+        </div>
+        
+        <div class="auth-form" id="signupForm" style="display: none;">
+            <h1 class="auth-title">Create Account</h1>
+            <input type="text" class="auth-input" placeholder="Username" id="signupUsername">
+            <input type="email" class="auth-input" placeholder="Email" id="signupEmail">
+            <input type="password" class="auth-input" placeholder="Password" id="signupPassword">
+            <button class="auth-button" id="signupButton">Sign Up</button>
+            <p class="auth-switch">Already have an account? <span id="showLogin">Log in</span></p>
+        </div>
+    </div>
+    
+    <!-- Main App (hidden initially) -->
+    <div class="app" id="appContainer">
+        <!-- Owner Badge -->
+        <div class="owner-badge" id="ownerBadge">OWNER</div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">Trend Creator</div>
+            <div class="search-icon">🔍</div>
+        </div>
+        
+        <!-- Video Feed -->
+        <div class="video-feed" id="videoFeed">
+            <!-- Videos will be added dynamically -->
+        </div>
+        
+        <!-- Comment Section -->
+        <div class="comment-section" id="commentSection">
+            <div class="comment-header">
+                <h3>Comments</h3>
+                <button class="comment-close" id="closeComments">✕</button>
+            </div>
+            <div class="comments-list" id="commentsList">
+                <!-- Comments will be added dynamically -->
+            </div>
+            <div class="comment-input-container">
+                <input type="text" class="comment-input" placeholder="Add a comment..." id="commentInput">
+                <button class="comment-send" id="sendComment">➤</button>
+            </div>
+        </div>
+        
+        <!-- Profile Page -->
+        <div class="profile-page" id="profilePage">
+            <div class="profile-header">
+                <div class="profile-pic-large">
+                    <img id="profilePicLarge" src="" alt="Profile">
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="followingCount">0</div>
+                        <div class="profile-stat-label">Following</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="followerCount">0</div>
+                        <div class="profile-stat-label">Followers</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number" id="likesCount">0</div>
+                        <div class="profile-stat-label">Likes</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-info">
+                <div class="profile-name" id="profileName"></div>
+                <div class="profile-bio" id="profileBio"></div>
+                <button class="profile-edit" id="editProfileBtn">Edit Profile</button>
+                <button class="follow-button" id="followButton" style="display: none;">Follow</button>
+            </div>
+            
+            <div class="profile-tabs">
+                <div class="profile-tab active" data-tab="videos">Videos</div>
+                <div class="profile-tab" data-tab="liked">Liked</div>
+                <div class="profile-tab" data-tab="saved">Saved</div>
+            </div>
+            
+            <div class="profile-videos" id="profileVideos">
+                <!-- Profile videos will be added dynamically -->
+            </div>
+        </div>
+        
+        <!-- Settings Page -->
+        <div class="settings-page" id="settingsPage">
+            <div class="settings-item" id="accountSettings">
+                <div class="settings-item-title">Account</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+            <div class="settings-item" id="privacySettings">
+                <div class="settings-item-title">Privacy</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+            <div class="settings-item" id="notificationSettings">
+                <div class="settings-item-title">Notifications</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+            <div class="settings-item" id="contentSettings">
+                <div class="settings-item-title">Content Preferences</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+            <div class="settings-item" id="helpCenter">
+                <div class="settings-item-title">Help Center</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+            <div class="settings-item" id="logoutButton">
+                <div class="settings-item-title">Log Out</div>
+                <div class="settings-item-icon">›</div>
+            </div>
+        </div>
+        
+        <!-- Upload Modal -->
+        <div class="upload-modal" id="uploadModal">
+            <button class="upload-close" id="closeUpload">✕</button>
+            <div class="upload-content">
+                <h2 class="upload-title">Upload Video</h2>
+                <input type="file" accept="video/*" class="upload-input" id="videoUpload">
+                <input type="text" class="auth-input" placeholder="Caption" id="videoCaption">
+                <button class="auth-button" id="submitUpload">Upload</button>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-button active" data-page="home">
+                <span>🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-button" data-page="discover">
+                <span>🔍</span>
+                <span class="nav-label">Discover</span>
+            </button>
+            <button class="nav-button upload-button" id="uploadButton">
+                <span style="color: white;">+</span>
+            </button>
+            <button class="nav-button" data-page="inbox">
+                <span>💬</span>
+                <span class="nav-label">Inbox</span>
+            </button>
+            <button class="nav-button" data-page="profile">
+                <span>👤</span>
+                <span class="nav-label">Me</span>
+            </button>
+        </div>
+        
+        <!-- Live Button -->
+        <button class="live-button" id="liveButton">LIVE</button>
+    </div>
+
+    <script>
+        // Current user data
+        let currentUser = null;
+        let isOwner = false;
+        let currentProfileUser = null;
+        
+        // Sample user data
+        const users = [
+            {
+                id: 1,
+                username: "owner_user",
+                email: "owner@trendcreator.com",
+                password: "owner123",
+                name: "Trend Creator Owner",
+                bio: "Founder of Trend Creator | Digital Entrepreneur",
+                profilePic: "https://randomuser.me/api/portraits/men/32.jpg",
+                following: 125,
+                followers: 1250000,
+                likes: 25000,
+                isOwner: true
+            },
+            {
+                id: 2,
+                username: "travel_guy",
+                email: "travel@example.com",
+                password: "travel123",
+                name: "Travel Enthusiast",
+                bio: "Exploring the world one video at a time ✈️",
+                profilePic: "https://randomuser.me/api/portraits/men/1.jpg",
+                following: 124,
+                followers: 12400,
+                likes: 54200
+            },
+            {
+                id: 3,
+                username: "dance_queen",
+                email: "dance@example.com",
+                password: "dance123",
+                name: "Dance Queen",
+                bio: "Professional dancer | Choreographer",
+                profilePic: "https://randomuser.me/api/portraits/women/2.jpg",
+                following: 342,
+                followers: 876000,
+                likes: 1200000
+            }
+        ];
+        
+        // Sample video data
+        const videos = [
+            {
+                id: 1,
+                userId: 1,
+                username: "owner_user",
+                caption: "Welcome to Trend Creator! 🎉 #trendcreator #owner",
+                music: "Trend Creator Official Sound",
+                likes: 12543,
+                comments: 1242,
+                shares: 532,
+                videoUrl: "https://example.com/owner_video.mp4",
+                profilePic: "https://randomuser.me/api/portraits/men/32.jpg",
+                commentsData: [
+                    {
+                        id: 1,
+                        userId: 2,
+                        username: "travel_guy",
+                        text: "Amazing platform! 😍",
+                        profilePic: "https://randomuser.me/api/portraits/men/1.jpg"
+                    },
+                    {
+                        id: 2,
+                        userId: 3,
+                        username: "dance_queen",
+                        text: "Love what you've built here!",
+                        profilePic: "https://randomuser.me/api/portraits/women/2.jpg"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                userId: 2,
+                username: "travel_guy",
+                caption: "Beautiful sunset at the beach 🌅 #travel #sunset",
+                music: "Sunset Dreams - Official Sound",
+                likes: 1243,
+                comments: 142,
+                shares: 32,
+                videoUrl: "https://example.com/sample1.mp4",
+                profilePic: "https://randomuser.me/api/portraits/men/1.jpg",
+                commentsData: [
+                    {
+                        id: 3,
+                        userId: 1,
+                        username: "owner_user",
+                        text: "Stunning view!",
+                        profilePic: "https://randomuser.me/api/portraits/men/32.jpg"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                userId: 3,
+                username: "dance_queen",
+                caption: "New dance challenge! Try it out 👯 #dance #challenge",
+                music: "Original Sound - dance_queen",
+                likes: 8765,
+                comments: 432,
+                shares: 210,
+                videoUrl: "https://example.com/sample2.mp4",
+                profilePic: "https://randomuser.me/api/portraits/women/2.jpg",
+                commentsData: []
+            }
+        ];
+        
+        // Sample profile videos
+        const profileVideos = [
+            { id: 1, userId: 1, thumbnail: "https://example.com/owner_thumb1.jpg", likes: 12543 },
+            { id: 2, userId: 1, thumbnail: "https://example.com/owner_thumb2.jpg", likes: 8765 },
+            { id: 3, userId: 1, thumbnail: "https://example.com/owner_thumb3.jpg", likes: 5432 },
+            { id: 4, userId: 2, thumbnail: "https://example.com/thumb1.jpg", likes: 1243 },
+            { id: 5, userId: 2, thumbnail: "https://example.com/thumb2.jpg", likes: 8765 },
+            { id: 6, userId: 3, thumbnail: "https://example.com/thumb3.jpg", likes: 5432 }
+        ];
+        
+        // Follow relationships
+        const follows = [
+            { followerId: 2, followingId: 1 }, // travel_guy follows owner
+            { followerId: 3, followingId: 1 }  // dance_queen follows owner
+        ];
+        
+        // DOM Elements
+        const authContainer = document.getElementById('authContainer');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginButton = document.getElementById('loginButton');
+        const signupButton = document.getElementById('signupButton');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const signupUsername = document.getElementById('signupUsername');
+        const signupEmail = document.getElementById('signupEmail');
+        const signupPassword = document.getElementById('signupPassword');
+        const videoFeed = document.getElementById('videoFeed');
+        const commentSection = document.getElementById('commentSection');
+        const commentsList = document.getElementById('commentsList');
+        const commentInput = document.getElementById('commentInput');
+        const sendComment = document.getElementById('sendComment');
+        const closeComments = document.getElementById('closeComments');
+        const profilePage = document.getElementById('profilePage');
+        const settingsPage = document.getElementById('settingsPage');
+        const navButtons = document.querySelectorAll('.nav-button');
+        const liveButton = document.getElementById('liveButton');
+        const uploadButton = document.getElementById('uploadButton');
+        const uploadModal = document.getElementById('uploadModal');
+        const closeUpload = document.getElementById('closeUpload');
+        const videoUpload = document.getElementById('videoUpload');
+        const videoCaption = document.getElementById('videoCaption');
+        const submitUpload = document.getElementById('submitUpload');
+        const ownerBadge = document.getElementById('ownerBadge');
+        const profilePicLarge = document.getElementById('profilePicLarge');
+        const profileName = document.getElementById('profileName');
+        const profileBio = document.getElementById('profileBio');
+        const followingCount = document.getElementById('followingCount');
+        const followerCount = document.getElementById('followerCount');
+        const likesCount = document.getElementById('likesCount');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const followButton = document.getElementById('followButton');
+        const accountSettings = document.getElementById('accountSettings');
+        const privacySettings = document.getElementById('privacySettings');
+        const notificationSettings = document.getElementById('notificationSettings');
+        const contentSettings = document.getElementById('contentSettings');
+        const helpCenter = document.getElementById('helpCenter');
+        const logoutButton = document.getElementById('logoutButton');
+        
+        // Current video being viewed/commented on
+        let currentVideoId = null;
+        
+        // Initialize the app
+        function init() {
+            // Check if owner is logged in (for demo purposes)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('owner') === 'true') {
+                loginUsername.value = 'owner@trendcreator.com';
+                loginPassword.value = 'owner123';
+                loginButton.click();
+            }
+        }
+        
+        // Toggle between login and signup forms
+        showSignup.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+        });
+        
+        showLogin.addEventListener('click', () => {
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+        
+        // Login handler
+        loginButton.addEventListener('click', () => {
+            const email = loginUsername.value;
+            const password = loginPassword.value;
+            
+            // Find user by email or username
+            const user = users.find(u => 
+                (u.email === email || u.username === email) && 
+                u.password === password
+            );
+            
+            if (user) {
+                currentUser = user;
+                isOwner = user.isOwner || false;
+                
+                authContainer.style.display = 'none';
+                appContainer.style.display = 'flex';
+                
+                // Show owner badge if owner
+                ownerBadge.style.display = isOwner ? 'block' : 'none';
+                
+                renderVideos();
+                renderProfileVideos(currentUser.id);
+                showProfile(currentUser);
+            } else {
+                alert("Invalid username or password");
+            }
+        });
+        
+        // Signup handler
+        signupButton.addEventListener('click', () => {
+            const username = signupUsername.value;
+            const email = signupEmail.value;
+            const password = signupPassword.value;
+            
+            if (!username || !email || !password) {
+                alert("Please fill all fields");
+                return;
+            }
+            
+            // Check if username or email exists
+            const userExists = users.some(u => 
+                u.username === username || u.email === email
+            );
+            
+            if (userExists) {
+                alert("Username or email already exists");
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length + 1,
+                username,
+                email,
+                password,
+                name: username,
+                bio: "New Trend Creator user",
+                profilePic: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 50)}.jpg`,
+                following: 0,
+                followers: 0,
+                likes: 0
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            
+            authContainer.style.display = 'none';
+            appContainer.style.display = 'flex';
+            renderVideos();
+            renderProfileVideos(currentUser.id);
+            showProfile(currentUser);
+            
+            // Switch back to login form for next time
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            
+            // Clear form
+            signupUsername.value = '';
+            signupEmail.value = '';
+            signupPassword.value = '';
+        });
+        
+        // Render videos to feed
+        function renderVideos() {
+            videoFeed.innerHTML = '';
+            
+            videos.forEach(video => {
+                const isOwnerVideo = video.userId === currentUser.id;
+                const videoElement = document.createElement('div');
+                videoElement.className = 'video-container';
+                videoElement.innerHTML = `
+                    <video loop muted>
+                        <source src="${video.videoUrl}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-info">
+                        <div class="username">@${video.username} ${isOwnerVideo ? '👑' : ''}</div>
+                        <div class="caption">${video.caption}</div>
+                        <div class="music">
+                            <span class="music-icon">🎵</span>
+                            ${video.music}
+                        </div>
+                    </div>
+                    <div class="video-actions">
+                        <button class="action-button like-button" data-id="${video.id}">
+                            <div class="action-icon">❤️</div>
+                            <span>${video.likes.toLocaleString()}</span>
+                        </button>
+                        <button class="action-button comment-button" data-id="${video.id}">
+                            <div class="action-icon">💬</div>
+                            <span>${video.comments.toLocaleString()}</span>
+                        </button>
+                        <button class="action-button share-button" data-id="${video.id}">
+                            <div class="action-icon">↗️</div>
+                            <span>${video.shares.toLocaleString()}</span>
+                        </button>
+                        <div class="profile-pic">
+                            <img src="${video.profilePic}" alt="${video.username}">
+                        </div>
+                    </div>
+                `;
+                
+                videoFeed.appendChild(videoElement);
+            });
+            
+            // Add video play/pause on click
+            const videoElements = document.querySelectorAll('.video-container video');
+            videoElements.forEach(video => {
+                video.addEventListener('click', () => {
+                    // Pause all other videos
+                    document.querySelectorAll('.video-container video').forEach(v => {
+                        if (v !== video) v.pause();
+                    });
+                    
+                    if (video.paused) {
+                        video.play();
+                        video.muted = false;
+                    } else {
+                        video.pause();
+                    }
+                });
+            });
+            
+            // Add like button functionality
+            const likeButtons = document.querySelectorAll('.like-button');
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-id'));
+                    const video = videos.find(v => v.id === videoId);
+                    video.likes++;
+                    this.querySelector('span').textContent = video.likes.toLocaleString();
+                    
+                    // Visual feedback
+                    this.querySelector('.action-icon').style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        this.querySelector('.action-icon').style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+            
+            // Add comment button functionality
+            const commentButtons = document.querySelectorAll('.comment-button');
+            commentButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    currentVideoId = parseInt(this.getAttribute('data-id'));
+                    openComments(currentVideoId);
+                });
+            });
+            
+            // Add share button functionality
+            const shareButtons = document.querySelectorAll('.share-button');
+            shareButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-id'));
+                    const video = videos.find(v => v.id === videoId);
+                    video.shares++;
+                    this.querySelector('span').textContent = video.shares.toLocaleString();
+                    alert("Share dialog would appear here");
+                });
+            });
+        }
+        
+        // Render profile videos
+        function renderProfileVideos(userId) {
+            const profileVideosContainer = document.querySelector('.profile-videos');
+            profileVideosContainer.innerHTML = '';
+            
+            const userVideos = profileVideos.filter(v => v.userId === userId);
+            
+            userVideos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'profile-video-thumbnail';
+                videoElement.innerHTML = `
+                    <img src="${video.thumbnail}" alt="Video ${video.id}">
+                    <div class="profile-video-stats">
+                        ❤️ ${video.likes.toLocaleString()}
+                    </div>
+                `;
+                profileVideosContainer.appendChild(videoElement);
+            });
+        }
+        
+        // Show profile page
+        function showProfile(user) {
+            currentProfileUser = user;
+            
+            profilePicLarge.src = user.profilePic;
+            profileName.textContent = user.name;
+            profileBio.textContent = user.bio;
+            followingCount.textContent = user.following.toLocaleString();
+            followerCount.textContent = user.followers.toLocaleString();
+            likesCount.textContent = user.likes.toLocaleString();
+            
+            // Show edit or follow button
+            if (user.id === currentUser.id) {
+                editProfileBtn.style.display = 'block';
+                followButton.style.display = 'none';
+            } else {
+                editProfileBtn.style.display = 'none';
+                followButton.style.display = 'block';
+                
+                // Check if current user follows this profile
+                const isFollowing = follows.some(f => 
+                    f.followerId === currentUser.id && 
+                    f.followingId === user.id
+                );
+                
+                followButton.textContent = isFollowing ? 'Following' : 'Follow';
+                followButton.className = isFollowing ? 'follow-button following' : 'follow-button';
+            }
+            
+            renderProfileVideos(user.id);
+        }
+        
+        // Open comments for a video
+        function openComments(videoId) {
+            const video = videos.find(v => v.id === videoId);
+            commentsList.innerHTML = '';
+            
+            // Add existing comments
+            video.commentsData.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment-item';
+                commentElement.innerHTML = `
+                    <div class="comment-user-pic">
+                        <img src="${comment.profilePic}" alt="${comment.username}">
+                    </div>
+                    <div class="comment-content">
+                        <div class="comment-username">@${comment.username}</div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                `;
+                commentsList.appendChild(commentElement);
+            });
+            
+            commentSection.classList.add('visible');
+        }
+        
+        // Close comments
+        closeComments.addEventListener('click', () => {
+            commentSection.classList.remove('visible');
+        });
+        
+        // Send comment
+        sendComment.addEventListener('click', () => {
+            const commentText = commentInput.value.trim();
+            if (commentText && currentVideoId) {
+                const video = videos.find(v => v.id === currentVideoId);
+                const newComment = {
+                    id: Date.now(),
+                    userId: currentUser.id,
+                    username: currentUser.username,
+                    text: commentText,
+                    profilePic: currentUser.profilePic
+                };
+                
+                video.commentsData.push(newComment);
+                video.comments++;
+                
+                // Add new comment to list
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment-item';
+                commentElement.innerHTML = `
+                    <div class="comment-user-pic">
+                        <img src="${newComment.profilePic}" alt="${newComment.username}">
+                    </div>
+                    <div class="comment-content">
+                        <div class="comment-username">@${newComment.username}</div>
+                        <div class="comment-text">${newComment.text}</div>
+                    </div>
+                `;
+                commentsList.appendChild(commentElement);
+                
+                // Update comment count in video
+                document.querySelector(`.comment-button[data-id="${currentVideoId}"] span`).textContent = video.comments.toLocaleString();
+                
+                // Clear input
+                commentInput.value = '';
+            }
+        });
+        
+        // Handle comment input on Enter key
+        commentInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendComment.click();
+            }
+        });
+        
+        // Navigation
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                
+                // Update active state
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show appropriate page
+                if (page === 'home') {
+                    videoFeed.style.display = 'block';
+                    profilePage.style.display = 'none';
+                    settingsPage.style.display = 'none';
+                } else if (page === 'profile') {
+                    videoFeed.style.display = 'none';
+                    profilePage.style.display = 'block';
+                    settingsPage.style.display = 'none';
+                    showProfile(currentUser);
+                } else if (page === 'inbox') {
+                    videoFeed.style.display = 'none';
+                    profilePage.style.display = 'none';
+                    settingsPage.style.display = 'none';
+                    alert("Inbox page would show here");
+                } else if (page === 'discover') {
+                    videoFeed.style.display = 'none';
+                    profilePage.style.display = 'none';
+                    settingsPage.style.display = 'none';
+                    alert("Discover page would show here");
+                } else if (page === 'settings') {
+                    videoFeed.style.display = 'none';
+                    profilePage.style.display = 'none';
+                    settingsPage.style.display = 'block';
+                }
+            });
+        });
+        
+        // Live button
+        liveButton.addEventListener('click', () => {
+            if (isOwner) {
+                alert("Owner live stream starting...");
+                // In a real app, this would start a live stream
+            } else {
+                alert("You need to be the owner to go live");
+            }
+        });
+        
+        // Upload button
+        uploadButton.addEventListener('click', () => {
+            uploadModal.style.display = 'flex';
+        });
+        
+        // Close upload modal
+        closeUpload.addEventListener('click', () => {
+            uploadModal.style.display = 'none';
+        });
+        
+        // Submit upload
+        submitUpload.addEventListener('click', () => {
+            const caption = videoCaption.value.trim();
+            if (!videoUpload.files[0]) {
+                alert("Please select a video file");
+                return;
+            }
+            
+            // In a real app, you would upload to a server
+            alert("Video would be uploaded here with caption: " + caption);
+            
+            // Create new video (simulated)
+            const newVideo = {
+                id: videos.length + 1,
+                userId: currentUser.id,
+                username: currentUser.username,
+                caption: caption || "No caption",
+                music: "Original Sound",
+                likes: 0,
+                comments: 0,
+                shares: 0,
+                videoUrl: "https://example.com/new_video.mp4",
+                profilePic: currentUser.profilePic,
+                commentsData: []
+            };
+            
+            videos.unshift(newVideo); // Add to beginning
+            renderVideos();
+            
+            // Add to profile videos
+            profileVideos.unshift({
+                id: newVideo.id,
+                userId: currentUser.id,
+                thumbnail: "https://example.com/new_thumb.jpg",
+                likes: 0
+            });
+            
+            // Reset form
+            videoUpload.value = '';
+            videoCaption.value = '';
+            uploadModal.style.display = 'none';
+        });
+        
+        // Follow button
+        followButton.addEventListener('click', function() {
+            if (!currentProfileUser) return;
+            
+            const isFollowing = follows.some(f => 
+                f.followerId === currentUser.id && 
+                f.followingId === currentProfileUser.id
+            );
+            
+            if (isFollowing) {
+                // Unfollow
+                const index = follows.findIndex(f => 
+                    f.followerId === currentUser.id && 
+                    f.followingId === currentProfileUser.id
+                );
+                if (index !== -1) follows.splice(index, 1);
+                currentProfileUser.followers--;
+                this.textContent = 'Follow';
+                this.className = 'follow-button';
+            } else {
+                // Follow
+                follows.push({
+                    followerId: currentUser.id,
+                    followingId: currentProfileUser.id
+                });
+                currentProfileUser.followers++;
+                this.textContent = 'Following';
+                this.className = 'follow-button following';
+            }
+            
+            followerCount.textContent = currentProfileUser.followers.toLocaleString();
+        });
+        
+        // Edit profile
+        editProfileBtn.addEventListener('click', () => {
+            const newName = prompt("Enter your name", currentUser.name);
+            if (newName) currentUser.name = newName;
+            
+            const newBio = prompt("Enter your bio", currentUser.bio);
+            if (newBio) currentUser.bio = newBio;
+            
+            showProfile(currentUser);
+        });
+        
+        // Settings items
+        accountSettings.addEventListener('click', () => {
+            alert("Account settings would appear here");
+        });
+        
+        privacySettings.addEventListener('click', () => {
+            alert("Privacy settings would appear here");
+        });
+        
+        notificationSettings.addEventListener('click', () => {
+            alert("Notification settings would appear here");
+        });
+        
+        contentSettings.addEventListener('click', () => {
+            alert("Content preferences would appear here");
+        });
+        
+        helpCenter.addEventListener('click', () => {
+            alert("Help center would appear here");
+        });
+        
+        logoutButton.addEventListener('click', () => {
+            if (confirm("Are you sure you want to log out?")) {
+                currentUser = null;
+                isOwner = false;
+                appContainer.style.display = 'none';
+                authContainer.style.display = 'flex';
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+            }
+        });
+        
+        // Infinite scroll simulation
+        videoFeed.addEventListener('scroll', function() {
+            if (videoFeed.scrollTop + videoFeed.clientHeight >= videoFeed.scrollHeight - 100) {
+                // In a real app, you would fetch more videos here
+                const loading = document.createElement('div');
+                loading.className = 'loading';
+                loading.textContent = 'Loading more videos...';
+                videoFeed.appendChild(loading);
+                
+                setTimeout(() => {
+                    videoFeed.removeChild(loading);
+                    // Add more videos
+                    videos.push(...[
+                        {
+                            id: videos.length + 1,
+                            userId: 2,
+                            username: "travel_guy",
+                            caption: "Mountain views are breathtaking! 🏔️ #travel #mountains",
+                            music: "Nature Sounds",
+                            likes: 3241,
+                            comments: 213,
+                            shares: 45,
+                            videoUrl: "https://example.com/mountain.mp4",
+                            profilePic: "https://randomuser.me/api/portraits/men/1.jpg",
+                            commentsData: []
+                        },
+                        {
+                            id: videos.length + 2,
+                            userId: 3,
+                            username: "dance_queen",
+                            caption: "New choreography just dropped! #dance #viral",
+                            music: "Hip Hop Beat",
+                            likes: 7654,
+                            comments: 432,
+                            shares: 87,
+                            videoUrl: "https://example.com/dance.mp4",
+                            profilePic: "https://randomuser.me/api/portraits/women/2.jpg",
+                            commentsData: []
+                        }
+                    ]);
+                    renderVideos();
+                }, 1500);
+            }
+        });
+        
+        // Profile tabs
+        const profileTabs = document.querySelectorAll('.profile-tab');
+        profileTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                profileTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const tab = this.getAttribute('data-tab');
+                // In a real app, you would load different content
+                alert(`Loading ${tab} videos...`);
+            });
+        });
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
